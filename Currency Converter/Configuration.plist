@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Why this file exists: Centralized configuration management for different environments -->
+    <!-- Enables easy switching between development, staging, and production settings -->
+    
+    <!-- Default configuration (applies to all environments) -->
+    <key>CACHE_EXPIRY_DURATION</key>
+    <string>86400</string> <!-- 24 hours in seconds -->
+    
+    <key>NETWORK_TIMEOUT</key>
+    <string>30</string> <!-- 30 seconds -->
+    
+    <key>MAX_HISTORY_ITEMS</key>
+    <string>20</string>
+    
+    <key>ANALYTICS_PROVIDER</key>
+    <string>console</string> <!-- console, firebase, mixpanel, or none -->
+    
+    <!-- Feature flags (can be overridden per environment) -->
+    <key>FEATURE_USE_INTERNAL_SERVER</key>
+    <string>false</string>
+    
+    <key>FEATURE_ANALYTICS_ENABLED</key>
+    <string>true</string>
+    
+    <key>FEATURE_OFFLINE_MODE</key>
+    <string>true</string>
+    
+    <key>FEATURE_USE_NEW_ARCHITECTURE</key>
+    <string>true</string> <!-- New modular architecture is now the default -->
+    
+    <!-- Development environment configuration -->
+    <!-- Why separate environments: Different settings for different deployment stages -->
+    <key>dev</key>
+    <dict>
+        <key>DEV_EXCHANGE_RATE_BASE_URL</key>
+        <string>https://open.er-api.com/v6/latest</string>
+        
+        <key>CACHE_EXPIRY_DURATION</key>
+        <string>300</string> <!-- 5 minutes for faster testing -->
+        
+        <key>NETWORK_TIMEOUT</key>
+        <string>60</string> <!-- Longer timeout for debugging -->
+        
+        <key>FEATURE_USE_NEW_ARCHITECTURE</key>
+        <string>true</string> <!-- New architecture is default everywhere -->
+        
+        <key>ANALYTICS_PROVIDER</key>
+        <string>console</string> <!-- Use console logging in development -->
+        
+        <!-- Development can use mock network for testing -->
+        <key>USE_MOCK_NETWORK</key>
+        <string>false</string>
+        
+        <key>USE_MEMORY_CACHE</key>
+        <string>false</string>
+    </dict>
+    
+    <!-- Staging environment configuration -->
+    <!-- Why staging: Test production-like configuration before release -->
+    <key>staging</key>
+    <dict>
+        <key>STAGING_EXCHANGE_RATE_BASE_URL</key>
+        <string>https://staging-api.yourcompany.com/v1/rates</string>
+        
+        <key>STAGING_API_KEY</key>
+        <string>staging_api_key_placeholder</string>
+        
+        <key>CACHE_EXPIRY_DURATION</key>
+        <string>3600</string> <!-- 1 hour for staging testing -->
+        
+        <key>FEATURE_USE_INTERNAL_SERVER</key>
+        <string>true</string> <!-- Test internal server in staging -->
+        
+        <key>FEATURE_USE_NEW_ARCHITECTURE</key>
+        <string>true</string> <!-- New architecture is default everywhere -->
+        
+        <key>ANALYTICS_PROVIDER</key>
+        <string>firebase</string> <!-- Use Firebase for staging analytics -->
+        
+        <key>INTERNAL_SERVER_URL</key>
+        <string>https://staging-api.yourcompany.com</string>
+    </dict>
+    
+    <!-- Production environment configuration -->
+    <!-- Why production config: Optimized settings for end users -->
+    <key>prod</key>
+    <dict>
+        <key>PROD_EXCHANGE_RATE_BASE_URL</key>
+        <string>https://api.yourcompany.com/v1/rates</string>
+        
+        <!-- API key should be set via environment variables in production -->
+        <!-- <key>PROD_API_KEY</key> -->
+        <!-- <string>prod_api_key_from_env_var</string> -->
+        
+        <key>CACHE_EXPIRY_DURATION</key>
+        <string>86400</string> <!-- 24 hours for production efficiency -->
+        
+        <key>NETWORK_TIMEOUT</key>
+        <string>15</string> <!-- Shorter timeout for better UX -->
+        
+        <key>FEATURE_USE_INTERNAL_SERVER</key>
+        <string>true</string> <!-- Use internal server in production -->
+        
+        <key>FEATURE_USE_NEW_ARCHITECTURE</key>
+        <string>true</string> <!-- New architecture is default everywhere -->
+        
+        <key>ANALYTICS_PROVIDER</key>
+        <string>firebase</string> <!-- Use Firebase for production analytics -->
+        
+        <key>INTERNAL_SERVER_URL</key>
+        <string>https://api.yourcompany.com</string>
+        
+        <!-- Production-specific features -->
+        <key>FEATURE_PREMIUM_FEATURES</key>
+        <string>true</string>
+        
+        <key>FEATURE_AD_SUPPORTED</key>
+        <string>false</string> <!-- Disable ads for premium version -->
+    </dict>
+    
+    <!-- API endpoint fallback configuration -->
+    <!-- Why fallbacks: Graceful degradation if primary APIs fail -->
+    <key>FALLBACK_API_URLS</key>
+    <array>
+        <string>https://open.er-api.com/v6/latest</string>
+        <string>https://api.exchangerate-api.com/v4/latest</string>
+        <string>https://api.fixer.io/latest</string>
+    </array>
+    
+    <!-- Rate limiting configuration -->
+    <!-- Why rate limiting: Prevent excessive API usage and costs -->
+    <key>RATE_LIMIT_REQUESTS_PER_HOUR</key>
+    <string>100</string>
+    
+    <key>RATE_LIMIT_REQUESTS_PER_DAY</key>
+    <string>1000</string>
+    
+    <!-- Cache configuration -->
+    <!-- Why cache config: Fine-tune caching behavior per environment -->
+    <key>CACHE_SIZE_LIMIT_MB</key>
+    <string>50</string>
+    
+    <key>CACHE_CLEANUP_INTERVAL_HOURS</key>
+    <string>24</string>
+    
+    <!-- UI configuration -->
+    <!-- Why UI config: Enable A/B testing of UI features -->
+    <key>FEATURE_DARK_MODE_AUTO</key>
+    <string>true</string>
+    
+    <key>FEATURE_HAPTIC_FEEDBACK</key>
+    <string>true</string>
+    
+    <key>FEATURE_CONVERSION_HISTORY</key>
+    <string>true</string>
+    
+    <key>FEATURE_STARRED_PAIRS</key>
+    <string>true</string>
+    
+    <!-- Security configuration -->
+    <!-- Why security config: Centralized security settings -->
+    <key>ENABLE_SSL_PINNING</key>
+    <string>true</string>
+    
+    <key>REQUIRE_BIOMETRIC_AUTH</key>
+    <string>false</string>
+    
+    <!-- Debugging configuration -->
+    <!-- Why debug config: Enable debugging features in development -->
+    <key>ENABLE_DEBUG_LOGGING</key>
+    <string>false</string>
+    
+    <key>ENABLE_NETWORK_LOGGING</key>
+    <string>false</string>
+    
+    <key>ENABLE_PERFORMANCE_MONITORING</key>
+    <string>true</string>
+</dict>
+</plist>
